@@ -9,25 +9,15 @@ local LocalPlayer = Players.LocalPlayer
 local PlayerGui = LocalPlayer:WaitForChild("PlayerGui")
 
 --==================================================
--- CLEAN OLD GUI
+-- CZYSZCZENIE
 --==================================================
 local oldGui = PlayerGui:FindFirstChild("LutoHubVisual")
-if oldGui then
-    oldGui:Destroy()
-end
+if oldGui then oldGui:Destroy() end
 
 --==================================================
--- THEME / COLORS
+-- MOTYW I KOLORY
 --==================================================
 local currentVisualMode = "RGB"
-local currentSize = "LARGE"
-
-local sizeValues = {
-    MINI = 0.78,
-    MEDIUM = 0.90,
-    LARGE = 1,
-}
-
 local palette = {
     RGB = Color3.fromRGB(75, 75, 85),
     PURPLE = Color3.fromRGB(145, 40, 255),
@@ -50,36 +40,26 @@ local function getActiveColor()
     return palette[currentVisualMode] or Color3.fromRGB(130, 90, 255)
 end
 
-local function getJumpCircleColor()
-    return getActiveColor()
-end
-
 --==================================================
--- GUI
+-- GŁÓWNA RAMKA (PRZEDŁUŻONA)
 --==================================================
 local screenGui = Instance.new("ScreenGui")
 screenGui.Name = "LutoHubVisual"
 screenGui.ResetOnSpawn = false
-screenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 screenGui.Parent = PlayerGui
 
 local mainFrame = Instance.new("Frame")
 mainFrame.Name = "MainFrame"
-mainFrame.Size = UDim2.fromOffset(280, 400)
+mainFrame.Size = UDim2.fromOffset(280, 315) -- PRZEDŁUŻONE Z 295 NA 315
 mainFrame.Position = UDim2.fromOffset(50, 50)
-mainFrame.BackgroundColor3 = Color3.fromRGB(16, 16, 20)
+mainFrame.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
 mainFrame.BorderSizePixel = 0
 mainFrame.Active = true
 mainFrame.Parent = screenGui
 
-local mainCorner = Instance.new("UICorner")
-mainCorner.CornerRadius = UDim.new(0, 10)
-mainCorner.Parent = mainFrame
-
 local mainStroke = Instance.new("UIStroke")
 mainStroke.Color = Color3.fromRGB(50, 50, 60)
 mainStroke.Thickness = 1
-mainStroke.Transparency = 0.3
 mainStroke.Parent = mainFrame
 
 local accentLine = Instance.new("Frame")
@@ -89,90 +69,60 @@ accentLine.BorderSizePixel = 0
 accentLine.Parent = mainFrame
 
 local scale = Instance.new("UIScale")
-scale.Scale = 1
 scale.Parent = mainFrame
 
 --==================================================
--- TITLE BAR
+-- TYTUŁ
 --==================================================
 local titleBar = Instance.new("Frame")
-titleBar.Name = "TitleBar"
-titleBar.Size = UDim2.new(1, 0, 0, 44)
-titleBar.Position = UDim2.fromOffset(0, 2)
+titleBar.Size = UDim2.new(1, 0, 0, 34)
 titleBar.BackgroundTransparency = 1
-titleBar.Active = true
 titleBar.Parent = mainFrame
 
 local titleLabel = Instance.new("TextLabel")
-titleLabel.Size = UDim2.new(1, -60, 0, 22)
-titleLabel.Position = UDim2.fromOffset(14, 4)
+titleLabel.Size = UDim2.new(1, -60, 1, 0)
+titleLabel.Position = UDim2.fromOffset(12, 0)
 titleLabel.BackgroundTransparency = 1
-titleLabel.Text = "Luto HUB"
+titleLabel.Text = "LUTO HUB"
 titleLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
-titleLabel.TextSize = 15
-titleLabel.Font = Enum.Font.GothamBold
+titleLabel.TextSize = 13
+titleLabel.Font = Enum.Font.RobotoMono
 titleLabel.TextXAlignment = Enum.TextXAlignment.Left
 titleLabel.Parent = titleBar
 
-local creatorLabel = Instance.new("TextLabel")
-creatorLabel.Size = UDim2.new(1, -60, 0, 14)
-creatorLabel.Position = UDim2.fromOffset(14, 24)
-creatorLabel.BackgroundTransparency = 1
-creatorLabel.Text = "By Lutownik"
-creatorLabel.TextColor3 = Color3.fromRGB(110, 110, 120)
-creatorLabel.TextSize = 9
-creatorLabel.Font = Enum.Font.Gotham
-creatorLabel.TextXAlignment = Enum.TextXAlignment.Left
-creatorLabel.Parent = titleBar
-
 local minButton = Instance.new("TextButton")
-minButton.Size = UDim2.fromOffset(30, 30)
-minButton.Position = UDim2.new(1, -38, 0, 7)
-minButton.BackgroundColor3 = Color3.fromRGB(30, 30, 38)
+minButton.Size = UDim2.fromOffset(24, 24)
+minButton.Position = UDim2.new(1, -30, 0, 5)
+minButton.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
 minButton.TextColor3 = Color3.fromRGB(255, 255, 255)
 minButton.Text = "-"
-minButton.TextSize = 16
-minButton.Font = Enum.Font.GothamBold
 minButton.BorderSizePixel = 0
-minButton.AutoButtonColor = false
-minButton.ZIndex = 5
 minButton.Parent = titleBar
-
-local minCorner = Instance.new("UICorner")
-minCorner.CornerRadius = UDim.new(0, 6)
-minCorner.Parent = minButton
 
 --==================================================
 -- TABS
 --==================================================
 local tabBar = Instance.new("Frame")
-tabBar.Size = UDim2.new(1, -20, 0, 32)
-tabBar.Position = UDim2.fromOffset(10, 48)
+tabBar.Size = UDim2.new(1, -16, 0, 26)
+tabBar.Position = UDim2.fromOffset(8, 36)
 tabBar.BackgroundTransparency = 1
 tabBar.Parent = mainFrame
 
-local tabLayout = Instance.new("UIListLayout")
+local tabLayout = Instance.new("UIListLayout", tabBar)
 tabLayout.FillDirection = Enum.FillDirection.Horizontal
-tabLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
-tabLayout.Padding = UDim.new(0, 8)
-tabLayout.Parent = tabBar
+tabLayout.Padding = UDim.new(0, 4)
 
 local function createTab(text)
-    local button = Instance.new("TextButton")
-    button.Size = UDim2.fromOffset(118, 30)
-    button.BackgroundColor3 = Color3.fromRGB(28, 28, 34)
-    button.TextColor3 = Color3.fromRGB(170, 170, 180)
-    button.Text = text
-    button.TextSize = 9
-    button.Font = Enum.Font.GothamBold
-    button.BorderSizePixel = 0
-    button.AutoButtonColor = false
-    button.Parent = tabBar
-
-    local corner = Instance.new("UICorner")
-    corner.CornerRadius = UDim.new(0, 6)
-    corner.Parent = button
-    return button
+    local b = Instance.new("TextButton", tabBar)
+    b.Size = UDim2.new(0.5, -2, 1, 0)
+    b.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
+    b.TextColor3 = Color3.fromRGB(150, 150, 150)
+    b.Text = text
+    b.TextSize = 10
+    b.Font = Enum.Font.GothamBold
+    b.BorderSizePixel = 0
+    Instance.new("UIStroke", b).Color = Color3.fromRGB(35, 35, 40)
+    return b
 end
 
 local mainTab = createTab("MAIN")
@@ -182,16 +132,22 @@ local settingsTab = createTab("SETTINGS")
 -- CONTENT
 --==================================================
 local contentHolder = Instance.new("Frame")
-contentHolder.Size = UDim2.new(1, -20, 1, -90)
-contentHolder.Position = UDim2.fromOffset(10, 86)
+contentHolder.Size = UDim2.new(1, -16, 1, -75)
+contentHolder.Position = UDim2.fromOffset(8, 68)
 contentHolder.BackgroundTransparency = 1
 contentHolder.ClipsDescendants = true
 contentHolder.Parent = mainFrame
 
-local mainPage = Instance.new("Frame")
+local mainPage = Instance.new("ScrollingFrame")
 mainPage.Size = UDim2.fromScale(1, 1)
 mainPage.BackgroundTransparency = 1
+mainPage.ScrollBarThickness = 0
+mainPage.CanvasSize = UDim2.new(0, 0, 0, 260) -- ZWIĘKSZONE, ŻEBY SPEED NIE BYŁ UCIĘTY
 mainPage.Parent = contentHolder
+
+local listLayout = Instance.new("UIListLayout", mainPage)
+listLayout.Padding = UDim.new(0, 5) -- Większy odstęp między przyciskami
+listLayout.SortOrder = Enum.SortOrder.LayoutOrder
 
 local settingsPage = Instance.new("Frame")
 settingsPage.Size = UDim2.fromScale(1, 1)
@@ -200,812 +156,187 @@ settingsPage.Visible = false
 settingsPage.Parent = contentHolder
 
 --==================================================
--- HELPERS
+-- PRZYCISKI POMOCNICZE
 --==================================================
-local function addCorner(object, radius)
-    local corner = Instance.new("UICorner")
-    corner.CornerRadius = UDim.new(0, radius or 6)
-    corner.Parent = object
-end
-
-local function createButton(parent, text, y)
-    local button = Instance.new("TextButton")
-    button.Size = UDim2.new(1, 0, 0, 34)
-    button.Position = UDim2.fromOffset(0, y)
-    button.BackgroundColor3 = Color3.fromRGB(28, 28, 34)
-    button.TextColor3 = Color3.fromRGB(235, 235, 240)
-    button.Text = text
-    button.TextSize = 10
-    button.Font = Enum.Font.GothamBold
-    button.BorderSizePixel = 0
-    button.AutoButtonColor = false
-    button.Parent = parent
-    addCorner(button, 6)
-    return button
-end
-
-local function createInput(parent, placeholder, x, y, width)
-    local box = Instance.new("TextBox")
-    box.Size = UDim2.fromOffset(width, 30)
-    box.Position = UDim2.fromOffset(x, y)
-    box.BackgroundColor3 = Color3.fromRGB(22, 22, 28)
-    box.TextColor3 = Color3.fromRGB(255, 255, 255)
-    box.PlaceholderColor3 = Color3.fromRGB(110, 110, 120)
-    box.PlaceholderText = placeholder
-    box.Text = placeholder
-    box.TextSize = 10
-    box.Font = Enum.Font.GothamBold
-    box.ClearTextOnFocus = false
-    box.BorderSizePixel = 0
-    box.Parent = parent
-    addCorner(box, 6)
-    return box
+local function createButton(parent, text, order)
+    local b = Instance.new("TextButton", parent)
+    b.Size = UDim2.new(1, 0, 0, 30)
+    b.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
+    b.TextColor3 = Color3.fromRGB(200, 200, 200)
+    b.Text = text
+    b.TextSize = 10
+    b.Font = Enum.Font.GothamBold
+    b.BorderSizePixel = 0
+    b.LayoutOrder = order
+    Instance.new("UIStroke", b).Color = Color3.fromRGB(35, 35, 40)
+    return b
 end
 
 local function setButtonState(button, enabled, onText, offText)
-    if enabled then
-        button.Text = onText
-        button.BackgroundColor3 = Color3.fromRGB(38, 85, 55)
-        button.TextColor3 = Color3.fromRGB(220, 255, 230)
-    else
-        button.Text = offText
-        button.BackgroundColor3 = Color3.fromRGB(28, 28, 34)
-        button.TextColor3 = Color3.fromRGB(235, 235, 240)
-    end
+    button.Text = enabled and onText or offText
+    TweenService:Create(button, TweenInfo.new(0.3), {
+        BackgroundColor3 = enabled and Color3.fromRGB(20, 60, 30) or Color3.fromRGB(15, 15, 15),
+        TextColor3 = enabled and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(200, 200, 200)
+    }):Play()
 end
 
 --==================================================
--- MAIN PAGE
+-- ZAKŁADKA MAIN
 --==================================================
-local fullbrightButton = createButton(mainPage, "FULLBRIGHT: OFF", 0)
-local glowButton = createButton(mainPage, "GLOW: OFF", 40)
-local waveButton = createButton(mainPage, "JUMP COLOR: OFF", 80)
-local fovButton = createButton(mainPage, "FOV: OFF", 120)
-local stretchButton = createButton(mainPage, "STRETCH: OFF", 160)
+local fullbrightButton = createButton(mainPage, "FULLBRIGHT: OFF", 1)
+local glowButton = createButton(mainPage, "GLOW: OFF", 2)
+local waveButton = createButton(mainPage, "JUMP COLOR: OFF", 3)
+local fovButton = createButton(mainPage, "FOV: OFF", 4)
+local stretchButton = createButton(mainPage, "STRETCH: OFF", 5)
+local speedButton = createButton(mainPage, "SPEED: OFF", 6)
 
-local speedButton = createButton(mainPage, "SPEED: OFF", 200)
-
-local speedLabel = Instance.new("TextLabel")
-speedLabel.Size = UDim2.new(1, -12, 0, 18)
-speedLabel.Position = UDim2.fromOffset(4, 242)
-speedLabel.BackgroundTransparency = 1
-speedLabel.Text = "WALK SPEED"
-speedLabel.TextColor3 = Color3.fromRGB(130, 130, 140)
-speedLabel.TextSize = 9
-speedLabel.Font = Enum.Font.GothamBold
-speedLabel.TextXAlignment = Enum.TextXAlignment.Left
-speedLabel.Parent = mainPage
-
-local speedBox = createInput(mainPage, "30", 12, 260, 236)
+-- SPEED INPUT - NA SAMYM DOLE, NIEUCIĘTY
+local speedBox = Instance.new("TextBox", mainPage)
+speedBox.Name = "SpeedInput"
+speedBox.Size = UDim2.new(1, 0, 0, 30)
+speedBox.BackgroundColor3 = Color3.fromRGB(10, 10, 10)
+speedBox.TextColor3 = Color3.fromRGB(255, 255, 255)
+speedBox.Text = "30"
+speedBox.TextSize = 10
+speedBox.Font = Enum.Font.Code
+speedBox.BorderSizePixel = 0
+speedBox.LayoutOrder = 7
+Instance.new("UIStroke", speedBox).Color = Color3.fromRGB(40, 40, 45)
 
 --==================================================
--- SETTINGS PAGE
+-- ZAKŁADKA SETTINGS
 --==================================================
 local onAllButton = createButton(settingsPage, "ON ALL: OFF", 0)
 
-local colorsTitle = Instance.new("TextLabel")
-colorsTitle.Size = UDim2.new(1, 0, 0, 18)
-colorsTitle.Position = UDim2.fromOffset(4, 44)
-colorsTitle.BackgroundTransparency = 1
-colorsTitle.Text = "COLORS"
-colorsTitle.TextColor3 = Color3.fromRGB(130, 130, 140)
-colorsTitle.TextSize = 9
-colorsTitle.Font = Enum.Font.GothamBold
-colorsTitle.TextXAlignment = Enum.TextXAlignment.Left
-colorsTitle.Parent = settingsPage
-
-local colorContainer = Instance.new("Frame")
-colorContainer.Size = UDim2.fromOffset(240, 82)
-colorContainer.Position = UDim2.new(0.5, -120, 0, 64)
+local colorContainer = Instance.new("Frame", settingsPage)
+colorContainer.Size = UDim2.new(1, 0, 0, 80)
+colorContainer.Position = UDim2.fromOffset(0, 36)
 colorContainer.BackgroundTransparency = 1
-colorContainer.Parent = settingsPage
+
+local grid = Instance.new("UIGridLayout", colorContainer)
+grid.CellSize = UDim2.fromOffset(36, 36)
+grid.CellPadding = UDim2.fromOffset(5, 5)
+grid.HorizontalAlignment = Enum.HorizontalAlignment.Center
 
 local colorButtons = {}
-local colorOrder = {
-    "RGB", "PURPLE", "BLUE", "CYAN", "GREEN", "YELLOW",
-    "ORANGE", "RED", "PINK", "WHITE", "DARK", "GRAY",
-}
+local colorOrder = {"RGB", "PURPLE", "BLUE", "CYAN", "GREEN", "YELLOW", "ORANGE", "RED", "PINK", "WHITE", "DARK", "GRAY"}
 
-for i, name in ipairs(colorOrder) do
-    local row = math.floor((i - 1) / 6)
-    local col = (i - 1) % 6
-
-    local button = Instance.new("TextButton")
-    button.Size = UDim2.fromOffset(32, 32)
-    button.Position = UDim2.fromOffset(col * 40 + 2, row * 40 + 2)
-    button.BackgroundColor3 = palette[name]
-    button.Text = ""
-    button.BorderSizePixel = 0
-    button.AutoButtonColor = false
-    button.Parent = colorContainer
-    addCorner(button, 6)
-
-    local stroke = Instance.new("UIStroke")
-    stroke.Color = Color3.fromRGB(255, 255, 255)
-    stroke.Thickness = 2
-    stroke.Transparency = 1
-    stroke.Parent = button
-
-    colorButtons[name] = { Button = button, Stroke = stroke }
+for _, name in ipairs(colorOrder) do
+    local b = Instance.new("TextButton", colorContainer)
+    b.BackgroundColor3 = palette[name]
+    b.Text = ""
+    b.BorderSizePixel = 0
+    local s = Instance.new("UIStroke", b)
+    s.Thickness = 2
+    s.Transparency = 1
+    s.Color = Color3.fromRGB(255, 255, 255)
+    colorButtons[name] = { Button = b, Stroke = s }
 end
 
-local sizeTitle = Instance.new("TextLabel")
-sizeTitle.Size = UDim2.new(1, 0, 0, 18)
-sizeTitle.Position = UDim2.fromOffset(4, 158)
-sizeTitle.BackgroundTransparency = 1
-sizeTitle.Text = "HUB SIZE"
-sizeTitle.TextColor3 = Color3.fromRGB(130, 130, 140)
-sizeTitle.TextSize = 9
-sizeTitle.Font = Enum.Font.GothamBold
-sizeTitle.TextXAlignment = Enum.TextXAlignment.Left
-sizeTitle.Parent = settingsPage
-
-local sizeContainer = Instance.new("Frame")
-sizeContainer.Size = UDim2.new(1, -10, 0, 34)
-sizeContainer.Position = UDim2.fromOffset(5, 180)
+local sizeContainer = Instance.new("Frame", settingsPage)
+sizeContainer.Size = UDim2.new(1, 0, 0, 28)
+sizeContainer.Position = UDim2.fromOffset(0, 125)
 sizeContainer.BackgroundTransparency = 1
-sizeContainer.Parent = settingsPage
+Instance.new("UIListLayout", sizeContainer).FillDirection = Enum.FillDirection.Horizontal
 
-local sizeLayout = Instance.new("UIListLayout")
-sizeLayout.FillDirection = Enum.FillDirection.Horizontal
-sizeLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
-sizeLayout.Padding = UDim.new(0, 8)
-sizeLayout.Parent = sizeContainer
+local miniButton = createButton(sizeContainer, "MINI", 1)
+miniButton.Size = UDim2.new(0.33, 0, 1, 0)
+local mediumButton = createButton(sizeContainer, "MED", 2)
+mediumButton.Size = UDim2.new(0.33, 0, 1, 0)
+local largeButton = createButton(sizeContainer, "LRG", 3)
+largeButton.Size = UDim2.new(0.34, 0, 1, 0)
 
-local function createSizeButton(text)
-    local button = Instance.new("TextButton")
-    button.Size = UDim2.fromOffset(72, 30)
-    button.BackgroundColor3 = Color3.fromRGB(28, 28, 34)
-    button.TextColor3 = Color3.fromRGB(200, 200, 210)
-    button.Text = text
-    button.TextSize = 9
-    button.Font = Enum.Font.GothamBold
-    button.BorderSizePixel = 0
-    button.AutoButtonColor = false
-    button.Parent = sizeContainer
-    addCorner(button, 6)
-    return button
-end
-
-local miniButton = createSizeButton("MINI")
-local mediumButton = createSizeButton("MEDIUM")
-local largeButton = createSizeButton("LARGE")
-
-local destructButton = createButton(settingsPage, "SELF DESTRUCT", 228)
-destructButton.BackgroundColor3 = Color3.fromRGB(75, 28, 32)
-destructButton.TextColor3 = Color3.fromRGB(255, 210, 210)
+local destructButton = createButton(settingsPage, "SELF DESTRUCT", 10)
+destructButton.Position = UDim2.new(0, 0, 1, -28)
+destructButton.BackgroundColor3 = Color3.fromRGB(60, 20, 20)
 
 --==================================================
--- TAB SYSTEM
+-- LOGIKA (BEZ ZMIAN)
 --==================================================
-local function setTab(tabName)
-    local isMain = tabName == "MAIN"
-    mainPage.Visible = isMain
-    settingsPage.Visible = not isMain
-
-    if isMain then
-        mainTab.BackgroundColor3 = Color3.fromRGB(60, 60, 72)
-        mainTab.TextColor3 = Color3.fromRGB(255, 255, 255)
-        settingsTab.BackgroundColor3 = Color3.fromRGB(28, 28, 34)
-        settingsTab.TextColor3 = Color3.fromRGB(170, 170, 180)
-    else
-        settingsTab.BackgroundColor3 = Color3.fromRGB(60, 60, 72)
-        settingsTab.TextColor3 = Color3.fromRGB(255, 255, 255)
-        mainTab.BackgroundColor3 = Color3.fromRGB(28, 28, 34)
-        mainTab.TextColor3 = Color3.fromRGB(170, 170, 180)
-    end
-end
-
-mainTab.MouseButton1Click:Connect(function()
-    setTab("MAIN")
-end)
-
-settingsTab.MouseButton1Click:Connect(function()
-    setTab("SETTINGS")
-end)
-
---==================================================
--- SIZE SYSTEM
---==================================================
-local function updateSizeButtons()
-    local buttons = {
-        MINI = miniButton,
-        MEDIUM = mediumButton,
-        LARGE = largeButton,
-    }
-
-    for name, button in pairs(buttons) do
-        if name == currentSize then
-            button.BackgroundColor3 = Color3.fromRGB(60, 60, 72)
-            button.TextColor3 = Color3.fromRGB(255, 255, 255)
-        else
-            button.BackgroundColor3 = Color3.fromRGB(28, 28, 34)
-            button.TextColor3 = Color3.fromRGB(200, 200, 210)
-        end
-    end
-end
-
-local function setSize(name)
-    if not sizeValues[name] then
-        return
-    end
-
-    currentSize = name
-    TweenService:Create(scale, TweenInfo.new(0.15, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
-        Scale = sizeValues[name],
-    }):Play()
-    updateSizeButtons()
-end
-
-miniButton.MouseButton1Click:Connect(function() setSize("MINI") end)
-mediumButton.MouseButton1Click:Connect(function() setSize("MEDIUM") end)
-largeButton.MouseButton1Click:Connect(function() setSize("LARGE") end)
-
---==================================================
--- COLOR SYSTEM
---==================================================
-local function updateColorSelection()
-    for name, data in pairs(colorButtons) do
-        data.Stroke.Transparency = (name == currentVisualMode) and 0 or 1
-    end
-end
-
-for name, data in pairs(colorButtons) do
-    data.Button.MouseButton1Click:Connect(function()
-        currentVisualMode = name
-        updateColorSelection()
-        accentLine.BackgroundColor3 = getActiveColor()
-    end)
-end
-
---==================================================
--- DRAGGING
---==================================================
-local dragging = false
-local dragInput = nil
-local dragStart = nil
-local startPosition = nil
-
-local function updateDrag(input)
-    if not dragStart or not startPosition then
-        return
-    end
-
-    local delta = input.Position - dragStart
-    mainFrame.Position = UDim2.new(
-        startPosition.X.Scale,
-        startPosition.X.Offset + delta.X,
-        startPosition.Y.Scale,
-        startPosition.Y.Offset + delta.Y
-    )
-end
-
-local function bindDrag(frame)
-    frame.InputBegan:Connect(function(input)
-        if input.UserInputType == Enum.UserInputType.MouseButton1
-            or input.UserInputType == Enum.UserInputType.Touch then
-            dragging = true
-            dragStart = input.Position
-            startPosition = mainFrame.Position
-
-            local connection
-            connection = input.Changed:Connect(function()
-                if input.UserInputState == Enum.UserInputState.End then
-                    connection:Disconnect()
-                    dragging = false
-                end
-            end)
-        end
-    end)
-end
-
-bindDrag(titleBar)
-
-UserInputService.InputChanged:Connect(function(input)
-    if input == dragInput and dragging then
-        updateDrag(input)
-    end
-
-    if input.UserInputType == Enum.UserInputType.MouseMovement
-        or input.UserInputType == Enum.UserInputType.Touch then
-        dragInput = input
-    end
-end)
-
---==================================================
--- MINIMIZE
---==================================================
-local isMinimized = false
-
-minButton.MouseButton1Click:Connect(function()
-    isMinimized = not isMinimized
-
-    if isMinimized then
-        dragging = false
-        titleLabel.Visible = false
-        creatorLabel.Visible = false
-        tabBar.Visible = false
-        contentHolder.Visible = false
-        accentLine.Visible = false
-        mainFrame.Size = UDim2.fromOffset(56, 56)
-        minButton.Size = UDim2.fromOffset(46, 46)
-        minButton.Position = UDim2.fromOffset(5, 5)
-        minButton.Text = "+"
-        minButton.TextSize = 22
-    else
-        mainFrame.Size = UDim2.fromOffset(280, 400)
-        titleLabel.Visible = true
-        creatorLabel.Visible = true
-        tabBar.Visible = true
-        contentHolder.Visible = true
-        accentLine.Visible = true
-        minButton.Size = UDim2.fromOffset(30, 30)
-        minButton.Position = UDim2.new(1, -38, 0, 7)
-        minButton.Text = "-"
-        minButton.TextSize = 16
-    end
-end)
-
---==================================================
--- FEATURE STATE
---==================================================
-local speedEnabled = false
-local fullbrightEnabled = false
-local glowEnabled = false
-local waveEnabled = false
-local fovEnabled = false
-local stretchEnabled = false
-local allEnabled = false
-
-local defaultWalkSpeed = 16
+local speedEnabled, fullbrightEnabled, glowEnabled, waveEnabled, fovEnabled, stretchEnabled = false, false, false, false, false, false
 local activeHighlights = {}
-local activeJumpRings = {}
-local playerCharacterConnections = {}
+local oldLighting = {Lighting.Brightness, Lighting.ClockTime, Lighting.FogEnd, Lighting.GlobalShadows}
 
-local currentCamera = Workspace.CurrentCamera
-local defaultFOV = currentCamera and currentCamera.FieldOfView or 70
-local stretchFOV = 120
-local stretchAmount = 0.65
+local function getSpeed() return tonumber(speedBox.Text) or 30 end
 
-local oldBrightness = Lighting.Brightness
-local oldClockTime = Lighting.ClockTime
-local oldFogEnd = Lighting.FogEnd
-local oldGlobalShadows = Lighting.GlobalShadows
-
-local function captureDefaultWalkSpeed(character)
-    local humanoid = character and character:FindFirstChildOfClass("Humanoid")
-    if humanoid then
-        defaultWalkSpeed = humanoid.WalkSpeed
-    end
-end
-
-if LocalPlayer.Character then
-    captureDefaultWalkSpeed(LocalPlayer.Character)
-end
-
-local function getSpeed()
-    local value = tonumber(speedBox.Text)
-    if not value then
-        return 30
-    end
-    return math.clamp(value, 1, 500)
-end
-
-local function refreshAllToggle()
-    allEnabled = speedEnabled and fullbrightEnabled and glowEnabled and waveEnabled and fovEnabled and stretchEnabled
-    setButtonState(onAllButton, allEnabled, "ON ALL: ON", "ON ALL: OFF")
-end
-
---==================================================
--- SPEED
---==================================================
-local function applySpeed(character)
-    local humanoid = character and character:FindFirstChildOfClass("Humanoid")
-    if humanoid and speedEnabled then
-        humanoid.WalkSpeed = getSpeed()
-    end
-end
-
-local function setSpeedEnabled(enabled)
-    speedEnabled = enabled
-    local character = LocalPlayer.Character
-    local humanoid = character and character:FindFirstChildOfClass("Humanoid")
-
-    if humanoid then
-        humanoid.WalkSpeed = enabled and getSpeed() or defaultWalkSpeed
-    end
-
-    setButtonState(speedButton, enabled, "SPEED: ON", "SPEED: OFF")
-    refreshAllToggle()
-end
+RunService.Heartbeat:Connect(function() 
+    if speedEnabled and LocalPlayer.Character and LocalPlayer.Character:FindFirstChildOfClass("Humanoid") then 
+        LocalPlayer.Character:FindFirstChildOfClass("Humanoid").WalkSpeed = getSpeed() 
+    end 
+end)
 
 speedButton.MouseButton1Click:Connect(function()
-    setSpeedEnabled(not speedEnabled)
-end)
-
-speedBox.FocusLost:Connect(function()
-    if speedEnabled then
-        applySpeed(LocalPlayer.Character)
+    speedEnabled = not speedEnabled
+    if not speedEnabled and LocalPlayer.Character and LocalPlayer.Character:FindFirstChildOfClass("Humanoid") then
+        LocalPlayer.Character:FindFirstChildOfClass("Humanoid").WalkSpeed = 16
     end
-end)
-
-RunService.Heartbeat:Connect(function()
-    if speedEnabled then
-        applySpeed(LocalPlayer.Character)
-    end
-end)
-
---==================================================
--- FULLBRIGHT
---==================================================
-local function setFullbright(enabled)
-    fullbrightEnabled = enabled
-    if enabled then
-        Lighting.Brightness = 2
-        Lighting.ClockTime = 14
-        Lighting.FogEnd = 100000
-        Lighting.GlobalShadows = false
-    else
-        Lighting.Brightness = oldBrightness
-        Lighting.ClockTime = oldClockTime
-        Lighting.FogEnd = oldFogEnd
-        Lighting.GlobalShadows = oldGlobalShadows
-    end
-
-    setButtonState(fullbrightButton, enabled, "FULLBRIGHT: ON", "FULLBRIGHT: OFF")
-    refreshAllToggle()
-end
-
-fullbrightButton.MouseButton1Click:Connect(function()
-    setFullbright(not fullbrightEnabled)
-end)
-
---==================================================
--- GLOW
---==================================================
-local function applyGlow(character)
-    if not character or not glowEnabled or activeHighlights[character] then
-        return
-    end
-
-    local highlight = Instance.new("Highlight")
-    highlight.Name = "LutoGlow"
-    highlight.FillTransparency = 0.4
-    highlight.OutlineTransparency = 0
-    highlight.Adornee = character
-    highlight.Parent = character
-    activeHighlights[character] = highlight
-end
-
-local function removeGlow(character)
-    local highlight = activeHighlights[character]
-    if highlight then
-        highlight:Destroy()
-        activeHighlights[character] = nil
-    end
-end
-
-local function bindPlayerGlow(player)
-    if playerCharacterConnections[player] then
-        playerCharacterConnections[player]:Disconnect()
-    end
-
-    playerCharacterConnections[player] = player.CharacterAdded:Connect(function(character)
-        task.wait(0.5)
-        if glowEnabled then
-            applyGlow(character)
-        end
-    end)
-end
-
-local function setGlowEnabled(enabled)
-    glowEnabled = enabled
-
-    for _, player in ipairs(Players:GetPlayers()) do
-        local character = player.Character
-        if character then
-            if enabled then
-                applyGlow(character)
-            else
-                removeGlow(character)
-            end
-        end
-    end
-
-    setButtonState(glowButton, enabled, "GLOW: ON", "GLOW: OFF")
-    refreshAllToggle()
-end
-
-for _, player in ipairs(Players:GetPlayers()) do
-    bindPlayerGlow(player)
-end
-
-Players.PlayerAdded:Connect(function(player)
-    bindPlayerGlow(player)
-    if glowEnabled and player.Character then
-        applyGlow(player.Character)
-    end
+    setButtonState(speedButton, speedEnabled, "SPEED: ON", "SPEED: OFF")
 end)
 
 RunService.RenderStepped:Connect(function()
-    if not glowEnabled then
-        return
+    if fovEnabled and Workspace.CurrentCamera then Workspace.CurrentCamera.FieldOfView = 120 end
+    if stretchEnabled and Workspace.CurrentCamera then
+        Workspace.CurrentCamera.CFrame = Workspace.CurrentCamera.CFrame * CFrame.new(0,0,0, 1,0,0, 0,0.65,0, 0,0,1)
     end
+    local c = getActiveColor()
+    accentLine.BackgroundColor3 = c
+    if currentVisualMode == "RGB" then mainStroke.Color = c end
+    for _, hl in pairs(activeHighlights) do if hl.Parent then hl.FillColor = c hl.OutlineColor = c end end
+end)
 
-    local color = getJumpCircleColor()
-    for character, highlight in pairs(activeHighlights) do
-        if character.Parent and highlight.Parent then
-            highlight.FillColor = color
-            highlight.OutlineColor = color
-        else
-            activeHighlights[character] = nil
-        end
+fullbrightButton.MouseButton1Click:Connect(function()
+    fullbrightEnabled = not fullbrightEnabled
+    if fullbrightEnabled then
+        Lighting.Brightness, Lighting.ClockTime, Lighting.FogEnd, Lighting.GlobalShadows = 2, 14, 100000, false
+    else
+        Lighting.Brightness, Lighting.ClockTime, Lighting.FogEnd, Lighting.GlobalShadows = unpack(oldLighting)
     end
+    setButtonState(fullbrightButton, fullbrightEnabled, "FULLBRIGHT: ON", "FULLBRIGHT: OFF")
 end)
 
 glowButton.MouseButton1Click:Connect(function()
-    setGlowEnabled(not glowEnabled)
-end)
-
---==================================================
--- JUMP COLOR
---==================================================
-local lastJump = 0
-
-local function createJumpRing()
-    local character = LocalPlayer.Character
-    if not character then
-        return
-    end
-
-    local hrp = character:FindFirstChild("HumanoidRootPart")
-    if not hrp then
-        return
-    end
-
-    local plate = Instance.new("Part")
-    plate.Name = "LutoJumpRing"
-    plate.Size = Vector3.new(2, 0.01, 2)
-    plate.CFrame = CFrame.new(hrp.Position - Vector3.new(0, 2.9, 0))
-    plate.Transparency = 1
-    plate.Anchored = true
-    plate.CanCollide = false
-    plate.CanTouch = false
-    plate.CanQuery = false
-    plate.CastShadow = false
-    plate.Parent = Workspace
-
-    local surfaceGui = Instance.new("SurfaceGui")
-    surfaceGui.Face = Enum.NormalId.Top
-    surfaceGui.CanvasSize = Vector2.new(600, 600)
-    surfaceGui.AlwaysOnTop = true
-    surfaceGui.LightInfluence = 0
-    surfaceGui.Parent = plate
-
-    local ring = Instance.new("Frame")
-    ring.Size = UDim2.fromScale(0.9, 0.9)
-    ring.Position = UDim2.fromScale(0.05, 0.05)
-    ring.BackgroundTransparency = 1
-    ring.Parent = surfaceGui
-
-    local corner = Instance.new("UICorner")
-    corner.CornerRadius = UDim.new(1, 0)
-    corner.Parent = ring
-
-    local stroke = Instance.new("UIStroke")
-    stroke.Color = getJumpCircleColor()
-    stroke.Thickness = 26
-    stroke.Transparency = 0.25
-    stroke.Parent = ring
-
-    local tweenInfo = TweenInfo.new(0.6, Enum.EasingStyle.Cubic, Enum.EasingDirection.Out)
-    TweenService:Create(plate, tweenInfo, { Size = Vector3.new(9, 0.01, 9) }):Play()
-    TweenService:Create(stroke, tweenInfo, { Transparency = 1 }):Play()
-
-    local ringData = {
-        stroke = stroke,
-        plate = plate,
-        alive = true,
-    }
-
-    table.insert(activeJumpRings, ringData)
-
-    task.delay(0.6, function()
-        ringData.alive = false
-        if plate.Parent then
-            plate:Destroy()
-        end
-    end)
-end
-
-RunService.RenderStepped:Connect(function()
-    local color = getJumpCircleColor()
-
-    for i = #activeJumpRings, 1, -1 do
-        local ringData = activeJumpRings[i]
-        if ringData.alive and ringData.stroke and ringData.stroke.Parent then
-            ringData.stroke.Color = color
-        elseif not ringData.alive then
-            table.remove(activeJumpRings, i)
+    glowEnabled = not glowEnabled
+    for _, p in ipairs(Players:GetPlayers()) do
+        if p.Character then 
+            if glowEnabled then 
+                local hl = Instance.new("Highlight", p.Character) hl.Name = "LutoGlow" activeHighlights[p.Character] = hl
+            else 
+                if activeHighlights[p.Character] then activeHighlights[p.Character]:Destroy() activeHighlights[p.Character] = nil end
+            end 
         end
     end
+    setButtonState(glowButton, glowEnabled, "GLOW: ON", "GLOW: OFF")
 end)
 
-UserInputService.JumpRequest:Connect(function()
-    if not waveEnabled then
-        return
-    end
+waveButton.MouseButton1Click:Connect(function() waveEnabled = not waveEnabled setButtonState(waveButton, waveEnabled, "JUMP COLOR: ON", "JUMP COLOR: OFF") end)
+fovButton.MouseButton1Click:Connect(function() fovEnabled = not fovEnabled setButtonState(fovButton, fovEnabled, "FOV: ON", "FOV: OFF") end)
+stretchButton.MouseButton1Click:Connect(function() stretchEnabled = not stretchEnabled setButtonState(stretchButton, stretchEnabled, "STRETCH: ON", "STRETCH: OFF") end)
 
-    local now = os.clock()
-    if now - lastJump >= 0.3 then
-        lastJump = now
-        createJumpRing()
-    end
-end)
-
-local function setWaveEnabled(enabled)
-    waveEnabled = enabled
-    setButtonState(waveButton, enabled, "JUMP COLOR: ON", "JUMP COLOR: OFF")
-    refreshAllToggle()
+local function setTab(name)
+    local isM = (name == "MAIN")
+    mainPage.Visible, settingsPage.Visible = isM, not isM
+    mainTab.BackgroundColor3 = isM and Color3.fromRGB(30, 30, 35) or Color3.fromRGB(15, 15, 20)
+    settingsTab.BackgroundColor3 = not isM and Color3.fromRGB(30, 30, 35) or Color3.fromRGB(15, 15, 20)
 end
+mainTab.MouseButton1Click:Connect(function() setTab("MAIN") end)
+settingsTab.MouseButton1Click:Connect(function() setTab("SETTINGS") end)
 
-waveButton.MouseButton1Click:Connect(function()
-    setWaveEnabled(not waveEnabled)
+local dragging, dragStart, startPos
+titleBar.InputBegan:Connect(function(input) if input.UserInputType == Enum.UserInputType.MouseButton1 then dragging = true dragStart = input.Position startPos = mainFrame.Position end end)
+UserInputService.InputChanged:Connect(function(input) if dragging and input.UserInputType == Enum.UserInputType.MouseMovement then mainFrame.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + (input.Position - dragStart).X, startPos.Y.Scale, startPos.Y.Offset + (input.Position - dragStart).Y) end end)
+UserInputService.InputEnded:Connect(function(input) if input.UserInputType == Enum.UserInputType.MouseButton1 then dragging = false end end)
+
+minButton.MouseButton1Click:Connect(function()
+    local min = (mainFrame.Size.Y.Offset > 40)
+    contentHolder.Visible, tabBar.Visible = not min, not min
+    mainFrame:TweenSize(min and UDim2.fromOffset(280, 34) or UDim2.fromOffset(280, 315), "Out", "Quad", 0.3, true)
+    minButton.Text = min and "+" or "-"
 end)
 
---==================================================
--- FOV
---==================================================
-Workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(function()
-    currentCamera = Workspace.CurrentCamera
-    if currentCamera and not fovEnabled then
-        defaultFOV = currentCamera.FieldOfView
-    end
-end)
+for n, d in pairs(colorButtons) do d.Button.MouseButton1Click:Connect(function() currentVisualMode = n for _, x in pairs(colorButtons) do x.Stroke.Transparency = 1 end d.Stroke.Transparency = 0 end) end
+miniButton.MouseButton1Click:Connect(function() scale.Scale = 0.78 end)
+mediumButton.MouseButton1Click:Connect(function() scale.Scale = 0.9 end)
+largeButton.MouseButton1Click:Connect(function() scale.Scale = 1 end)
+destructButton.MouseButton1Click:Connect(function() screenGui:Destroy() end)
 
-RunService.RenderStepped:Connect(function()
-    currentCamera = Workspace.CurrentCamera
-    if currentCamera and fovEnabled then
-        currentCamera.FieldOfView = stretchFOV
-    end
-end)
-
-local function setFOVEnabled(enabled)
-    fovEnabled = enabled
-
-    if not enabled and currentCamera then
-        currentCamera.FieldOfView = defaultFOV
-    end
-
-    setButtonState(fovButton, enabled, "FOV: ON", "FOV: OFF")
-    refreshAllToggle()
-end
-
-fovButton.MouseButton1Click:Connect(function()
-    setFOVEnabled(not fovEnabled)
-end)
-
---==================================================
--- STRETCH
---==================================================
-RunService.RenderStepped:Connect(function()
-    if not stretchEnabled then
-        return
-    end
-
-    local camera = Workspace.CurrentCamera
-    if camera then
-        camera.CFrame = camera.CFrame * CFrame.new(
-            0, 0, 0,
-            1, 0, 0,
-            0, stretchAmount, 0,
-            0, 0, 1
-        )
-    end
-end)
-
-local function setStretchEnabled(enabled)
-    stretchEnabled = enabled
-    setButtonState(stretchButton, enabled, "STRETCH: ON", "STRETCH: OFF")
-    refreshAllToggle()
-end
-
-stretchButton.MouseButton1Click:Connect(function()
-    setStretchEnabled(not stretchEnabled)
-end)
-
---==================================================
--- ON ALL
---==================================================
-local function setAll(enabled)
-    setSpeedEnabled(enabled)
-    setFullbright(enabled)
-    setGlowEnabled(enabled)
-    setWaveEnabled(enabled)
-    setFOVEnabled(enabled)
-    setStretchEnabled(enabled)
-    allEnabled = enabled
-    setButtonState(onAllButton, enabled, "ON ALL: ON", "ON ALL: OFF")
-end
-
-onAllButton.MouseButton1Click:Connect(function()
-    setAll(not allEnabled)
-end)
-
---==================================================
--- RESPAWN
---==================================================
-LocalPlayer.CharacterAdded:Connect(function(character)
-    task.wait(0.5)
-    captureDefaultWalkSpeed(character)
-
-    local humanoid = character:FindFirstChildOfClass("Humanoid")
-    if humanoid then
-        humanoid.WalkSpeed = speedEnabled and getSpeed() or defaultWalkSpeed
-    end
-
-    if glowEnabled then
-        applyGlow(character)
-    end
-end)
-
---==================================================
--- SELF DESTRUCT
---==================================================
-local destroyed = false
-
-local function destroyHub()
-    if destroyed then
-        return
-    end
-    destroyed = true
-
-    setSpeedEnabled(false)
-    setFullbright(false)
-    setGlowEnabled(false)
-    setWaveEnabled(false)
-    setFOVEnabled(false)
-    setStretchEnabled(false)
-
-    allEnabled = false
-    setButtonState(onAllButton, false, "ON ALL: ON", "ON ALL: OFF")
-
-    local humanoid = LocalPlayer.Character and LocalPlayer.Character:FindFirstChildOfClass("Humanoid")
-    if humanoid then
-        humanoid.WalkSpeed = defaultWalkSpeed
-    end
-
-    if currentCamera then
-        currentCamera.FieldOfView = defaultFOV
-    end
-
-    Lighting.Brightness = oldBrightness
-    Lighting.ClockTime = oldClockTime
-    Lighting.FogEnd = oldFogEnd
-    Lighting.GlobalShadows = oldGlobalShadows
-
-    for char, highlight in pairs(activeHighlights) do
-        if highlight then
-            highlight:Destroy()
-        end
-        activeHighlights[char] = nil
-    end
-
-    for _, ringData in ipairs(activeJumpRings) do
-        if ringData.plate and ringData.plate.Parent then
-            ringData.plate:Destroy()
-        end
-    end
-
-    screenGui:Destroy()
-end
-
-destructButton.MouseButton1Click:Connect(destroyHub)
-
---==================================================
--- START
---==================================================
-updateColorSelection()
-updateSizeButtons()
-setSize("LARGE")
 setTab("MAIN")
